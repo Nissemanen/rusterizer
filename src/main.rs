@@ -10,6 +10,18 @@ fn main() {
     let (mut window, events) = glfw.create_window(300, 300, "Hello Window!", glfw::WindowMode::Windowed).expect("Failed to create window");
 
     window.make_current();
+
+    unsafe {
+        gl::load_with(|s| { 
+            window.get_proc_address(s).expect("what") as *const _
+        });
+
+        let (width, height) = window.get_framebuffer_size();
+
+        gl::Viewport(0, 0, width, height);
+    }
+
+
     window.set_key_polling(true);
 
     while !window.should_close() {
